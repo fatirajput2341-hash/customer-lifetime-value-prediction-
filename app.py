@@ -50,6 +50,7 @@ if 'reg_step' not in st.session_state: st.session_state.reg_step = 1
 
 # --- 5. LANDING PAGE ---
 if st.session_state.page == 'landing':
+    # Professional Business Analytics Image
     set_bg("https://unsplash.com")
     st.markdown("<h1 class='main-title'>💎 Customer Lifetime Value AI</h1>", unsafe_allow_html=True)
     st.write("---")
@@ -62,6 +63,7 @@ if st.session_state.page == 'landing':
 
 # --- 6. LOGIN PAGE ---
 elif st.session_state.page == 'login':
+    # Cyber Security / Login Image
     set_bg("https://unsplash.com")
     st.markdown("<h1 class='main-title'>🔐 Authorized Access Only</h1>", unsafe_allow_html=True)
     col1, col2, col3 = st.columns([1,1,1])
@@ -76,6 +78,7 @@ elif st.session_state.page == 'login':
 
 # --- 7. DASHBOARD ---
 elif st.session_state.page == 'dashboard':
+    # Financial/Business Dashboard Image
     set_bg("https://unsplash.com")
     st.markdown("<h1 class='main-title'>🚀 Business Control Center</h1>", unsafe_allow_html=True)
     
@@ -131,6 +134,3 @@ elif st.session_state.page == 'dashboard':
     if st.sidebar.button("Logout"):
         st.session_state.page = 'landing'
         st.rerun()
-
-
-   
