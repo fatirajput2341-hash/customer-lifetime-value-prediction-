@@ -21,7 +21,7 @@ def save_to_db(record):
     df = pd.concat([df, new_df], ignore_index=True)
     df.to_csv(DB_FILE, index=False)
 
-# --- 3. Dynamic Background Images Styling ---
+# --- 3. Dynamic Background Images Function ---
 def set_bg(image_url):
     st.markdown(f"""
     <style>
@@ -35,9 +35,9 @@ def set_bg(image_url):
         font-size: 50px; color: white; text-align: center; font-weight: bold; 
         text-shadow: 2px 2px 5px black; margin-bottom: 20px;
     }}
-    label, p, h3, .stSubheader {{ color: white !important; font-weight: bold !important; }}
+    label, p, h3, .stSubheader, .stMarkdown {{ color: white !important; font-weight: bold !important; }}
     .stTabs [data-baseweb="tab"] {{ 
-        color: white !important; background: rgba(0,0,0,0.3); 
+        color: white !important; background: rgba(0,0,0,0.4); 
         border-radius: 5px; margin: 2px; padding: 10px;
     }}
     .stDataFrame {{ background-color: white; border-radius: 10px; }}
@@ -50,7 +50,7 @@ if 'reg_step' not in st.session_state: st.session_state.reg_step = 1
 
 # --- 5. LANDING PAGE ---
 if st.session_state.page == 'landing':
-    # Professional Business Analytics Image
+    # Online Image: Professional Data Analytics Theme
     set_bg("https://unsplash.com")
     st.markdown("<h1 class='main-title'>💎 Customer Lifetime Value AI</h1>", unsafe_allow_html=True)
     st.write("---")
@@ -63,7 +63,7 @@ if st.session_state.page == 'landing':
 
 # --- 6. LOGIN PAGE ---
 elif st.session_state.page == 'login':
-    # Cyber Security / Login Image
+    # Online Image: Secure Technology/Cyber Theme
     set_bg("https://unsplash.com")
     st.markdown("<h1 class='main-title'>🔐 Authorized Access Only</h1>", unsafe_allow_html=True)
     col1, col2, col3 = st.columns([1,1,1])
@@ -78,7 +78,7 @@ elif st.session_state.page == 'login':
 
 # --- 7. DASHBOARD ---
 elif st.session_state.page == 'dashboard':
-    # Financial/Business Dashboard Image
+    # Online Image: Business/Financial Growth Theme
     set_bg("https://unsplash.com")
     st.markdown("<h1 class='main-title'>🚀 Business Control Center</h1>", unsafe_allow_html=True)
     
@@ -104,11 +104,7 @@ elif st.session_state.page == 'dashboard':
                 if st.form_submit_button("Finalize & Save Data ✅"):
                     clv = (income * items) / 3.5
                     salary = income * 12.2
-                    st.session_state.temp.update({
-                        "Items": items, 
-                        "CLV": round(clv, 2), 
-                        "Salary": round(salary, 2)
-                    })
+                    st.session_state.temp.update({"Items": items, "CLV": round(clv, 2), "Salary": round(salary, 2)})
                     save_to_db(st.session_state.temp)
                     st.session_state.reg_step = 1
                     st.balloons()
@@ -129,7 +125,6 @@ elif st.session_state.page == 'dashboard':
             st.dataframe(df, use_container_width=True)
             st.metric("Total Global Sales Units", f"{int(df['Items'].sum())} Units")
             st.download_button("📥 Export Database (CSV)", df.to_csv(index=False), "business_records.csv")
-        else: st.info("No records found in the database.")
 
     if st.sidebar.button("Logout"):
         st.session_state.page = 'landing'
